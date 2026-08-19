@@ -1,0 +1,51 @@
+[
+  {
+    "rating": "4.5",
+    "title": "The Water Cure",
+    "text": "Martin Hyatt",
+    "image": "assets/images/The_Water_Cure.jpg",
+    "audio": "Voices.mp3"
+  },
+  {
+    "rating": "4.9",
+    "title": "In A Lonely Place",
+    "text": "Lopin Dips",
+    "image": "assets/images/IALP.jpg"
+  },
+  {
+    "rating": "4.3",
+    "title": "All The Lights We Cannot See",
+    "text": "Hazard Bin",
+    "image": "assets/images/LWCS.jpg"
+  },
+  {
+    "rating": "4.6",
+    "title": "The Midnight Song",
+    "text": "Zade Meadows",
+    "image": "assets/images/MNS.jpg"
+  },
+  {
+    "rating": "4.8",
+    "title": "Strange Light",
+    "text": "Carden Greenbrier",
+    "image": "assets/images/SL.jpg"
+  },
+  {
+    "rating": "4.2",
+    "title": "Regretting You",
+    "text": "Cabris Martin",
+    "image": "assets/images/label3.jpg"
+  },
+  {
+    "rating": "4.8",
+    "title": "Long Road",
+    "text": "Lara Madnik",
+    "image": "assets/images/label4.jpg"
+  },
+  {
+    "rating": "4.8",
+    "title": "Name of Wind",
+    "text": "Cakio kapalamo",
+    "image": "assets/images/label5.jpg"
+  }
+]

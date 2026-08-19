@@ -1,0 +1,32 @@
+[
+  {
+    "rating": "4.5",
+    "title": "The Water Cure",
+    "text": "Martin Hyatt",
+    "image": "assets/images/label1.jpg"
+  },
+  {
+    "rating": "4.8",
+    "title": "Positive Thinker",
+    "text": "Martin Hyatt",
+    "image": "assets/images/label2.jpg"
+  },
+  {
+    "rating": "4.7",
+    "title": "Regretting You",
+    "text": "Martin Hyatt",
+    "image": "assets/images/label3.jpg"
+  },
+  {
+    "rating": "4.3",
+    "title": "The Long Road",
+    "text": "Martin Hyatt",
+    "image": "assets/images/label4.jpg"
+  },
+  {
+    "rating": "4.5",
+    "title": "The Name of Wind",
+    "text": "Martin Hyatt",
+    "image": "assets/images/label5.jpg"
+  }
+]
