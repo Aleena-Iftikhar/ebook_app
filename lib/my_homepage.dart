@@ -1,14 +1,14 @@
-import 'package:flutter/cupertino.dart';
+import 'package:ebook_app/trending_tab.dart';
 import 'package:flutter/material.dart';
-import 'package:ebook_app/app_colors.dart' as AppColors;
+import 'package:ebook_app/app_colors.dart' as app_colors;
 import 'package:ebook_app/my_tabs.dart';
 import 'dart:convert';
 
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({Key? key}) : super(key: key);
+  const MyHomePage({super.key});
 
   @override
-  _MyHomePageState createState() => _MyHomePageState();
+  State<MyHomePage> createState() => _MyHomePageState();
 }
 
 class _MyHomePageState extends State<MyHomePage>
@@ -17,25 +17,22 @@ class _MyHomePageState extends State<MyHomePage>
   List? books;
   late ScrollController _scrollController;
   late TabController _tabController;
-  ReadData() async {
-    await DefaultAssetBundle.of(
-      context,
-    ).loadString("json/popularBooks.json").then((s) {
-      if (mounted) {
-        setState(() {
-          popularBooks = json.decode(s);
-        });
-      }
+
+  Future<void> readData() async {
+    final popularBooksData = await DefaultAssetBundle.of(context)
+        .loadString("json/popularBooks.json");
+
+    if (!mounted) return;
+    setState(() {
+      popularBooks = json.decode(popularBooksData);
     });
 
-    await DefaultAssetBundle.of(context).loadString("json/books.json").then((
-      s,
-    ) {
-      if (mounted) {
-        setState(() {
-          books = json.decode(s);
-        });
-      }
+    final booksData = await DefaultAssetBundle.of(context)
+        .loadString("json/books.json");
+
+    if (!mounted) return;
+    setState(() {
+      books = json.decode(booksData);
     });
   }
 
@@ -44,13 +41,13 @@ class _MyHomePageState extends State<MyHomePage>
     super.initState();
     _scrollController = ScrollController();
     _tabController = TabController(length: 3, vsync: this);
-    ReadData();
+    readData();
   }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: AppColors.background,
+      color: app_colors.background,
       child: SafeArea(
         child: Scaffold(
           body: Column(
@@ -88,7 +85,7 @@ class _MyHomePageState extends State<MyHomePage>
                 ],
               ),
               SizedBox(height: 10),
-              Container(
+              SizedBox(
                 height: 180,
                 child: Stack(
                   children: [
@@ -96,7 +93,7 @@ class _MyHomePageState extends State<MyHomePage>
                       top: 0,
                       left: -20,
                       right: 0,
-                      child: Container(
+                      child: SizedBox(
                         height: 180,
                         child: PageView.builder(
                           controller: PageController(viewportFraction: 0.8),
@@ -131,7 +128,7 @@ class _MyHomePageState extends State<MyHomePage>
                         return [
                           SliverAppBar(
                             pinned: true,
-                            backgroundColor: AppColors.silverBackground,
+                            backgroundColor: app_colors.silverBackground,
                             bottom: PreferredSize(
                               preferredSize: Size.fromHeight(50),
 
@@ -161,15 +158,15 @@ class _MyHomePageState extends State<MyHomePage>
                                   ),
                                   tabs: [
                                     AppTabs(
-                                      color: AppColors.menu1,
+                                      color: app_colors.menu1,
                                       text: "New",
                                     ),
                                     AppTabs(
-                                      color: AppColors.menu2,
+                                      color: app_colors.menu2,
                                       text: "Popular",
                                     ),
                                     AppTabs(
-                                      color: AppColors.menu3,
+                                      color: app_colors.menu3,
                                       text: "Trending",
                                     ),
                                   ],
@@ -195,7 +192,7 @@ class _MyHomePageState extends State<MyHomePage>
                             child: Container(
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(10),
-                                color: AppColors.tabVarView,
+                                color: app_colors.tabVarView,
                                 boxShadow: [
                                   BoxShadow(
                                     blurRadius: 2,
@@ -229,13 +226,13 @@ class _MyHomePageState extends State<MyHomePage>
                                             Icon(
                                               Icons.star,
                                               size: 24,
-                                              color: AppColors.star,
+                                              color: app_colors.star,
                                             ),
                                             SizedBox(width: 5),
                                             Text(
                                               books?[i]["rating"],
                                               style: TextStyle(
-                                                color: AppColors.menu2,
+                                                color: app_colors.menu2,
                                               ),
                                             ),
                                           ],
@@ -244,7 +241,7 @@ class _MyHomePageState extends State<MyHomePage>
                                           books?[i]["title"],
                                           style: TextStyle(
                                             fontSize: 16,
-                                            fontFamily: "Avenir",
+                                            fontFamily: "Avenger",
                                             fontWeight: FontWeight.bold,
                                           ),
                                         ),
@@ -252,8 +249,8 @@ class _MyHomePageState extends State<MyHomePage>
                                           books?[i]["text"],
                                           style: TextStyle(
                                             fontSize: 16,
-                                            fontFamily: "Avenir",
-                                            color: AppColors.subTitleText,
+                                            fontFamily: "Avenger",
+                                            color: app_colors.subTitleText,
                                           ),
                                         ),
 
@@ -264,7 +261,7 @@ class _MyHomePageState extends State<MyHomePage>
                                             borderRadius: BorderRadius.circular(
                                               3,
                                             ),
-                                            color: AppColors.love,
+                                            color: app_colors.love,
                                           ),
                                           alignment: Alignment.center,
                                           child: Text(
@@ -291,12 +288,10 @@ class _MyHomePageState extends State<MyHomePage>
                           title: Text("Content"),
                         ),
                       ),
-                      Material(
-                        child: ListTile(
-                          leading: CircleAvatar(backgroundColor: Colors.grey),
-                          title: Text("Content"),
-                        ),
-                      ),
+
+                      // Trending TAB
+                      const TrendingTab(),
+
                     ],
                   ),
                 ),
